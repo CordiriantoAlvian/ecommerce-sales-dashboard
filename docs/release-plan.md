@@ -1,14 +1,14 @@
-# Prepared release: v1.0.0
+# Published files
 
-Status: prepared, not published.
+| File | Size (bytes) |
+| --- | ---: |
+| [`dashboard/E-Commerce-Sales-Dashboard.pbix`](../dashboard/E-Commerce-Sales-Dashboard.pbix) | 34,570,655 |
+| [`data/customer_master.csv`](../data/customer_master.csv) | 2,228,573 |
+| [`data/dataset_statistics.csv`](../data/dataset_statistics.csv) | 284 |
+| [`data/ecommerce_sales_customer_analytics_150k.csv`](../data/ecommerce_sales_customer_analytics_150k.csv) | 48,714,342 |
+| [`data/order_items.csv`](../data/order_items.csv) | 37,490,492 |
+| [`data/product_catalog.csv`](../data/product_catalog.csv) | 154,728 |
 
-Intended destination: the public `CordiriantoAlvian/ecommerce-sales-dashboard` GitHub repository.
-
-| Asset | Size (bytes) | Contents |
-| --- | ---: | --- |
-| `E-Commerce-Sales-Dashboard.pbix` | 34,570,655 | Original uploaded Power BI report, byte-for-byte |
-| `ecommerce-source-data.zip` | 29,510,950 | All five supplied source CSVs, with duplicate-download suffixes removed from filenames |
-
-The CSVs are from the credited Kaggle dataset. See the repository README for the source and dataset license. The PBIX contains the imported data model. The prepared files are intended to be publicly downloadable with this release.
+The CSVs are from the credited Kaggle dataset. See the [README](../README.md) for the source and dataset license. The PBIX contains the imported data model.
 
 File integrity hashes are in [release-checksums.sha256](release-checksums.sha256).
