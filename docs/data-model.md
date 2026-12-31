@@ -2,7 +2,7 @@
 
 ## Table grain and join keys
 
-The PBIX diagram lists four model tables: `customer_master`, `orders`, `order_items`, and `product_catalog`. The following relationships describe the source join keys and expected grain; relationship direction and active status must be checked in Power BI Model view.
+The PBIX diagram lists four model tables: `customer_master`, `orders`, `order_items`, and `product_catalog`. The following relationships describe the source join keys and expected grain; all are active, many-to-one, with single-direction filtering.
 
 | Parent | Key | Child | Child key | Expected relationship |
 | --- | --- | --- | --- | --- |
@@ -20,18 +20,16 @@ Joining order totals to line items repeats an order's totals across its lines. A
 | `product_catalog` | `product_category` |
 | `order_items` | `Total Net Sales`, `Total Orders`, `Total Profit`, `Average Order Value`, `Profit Margin` |
 
-The report definition exposes the measure names and visual bindings. It does not expose the DAX expressions in the extracted report JSON; the measure formulas remain in the PBIX semantic model. No unverified formula is presented here as an extraction from the model.
+## Measures
 
-## Metric definitions to confirm in the model
-
-| Measure | Business meaning | Validation |
-| --- | --- | --- |
-| Total Net Sales | Net sales under the current filter context | Confirm source table, status exclusions, and currency policy. |
-| Total Orders | Number of unique orders | Check distinct orders rather than counting order lines. |
-| Total Profit | Profit under the current filter context | Confirm source table and included costs. |
-| Average Order Value | Sales divided by unique orders | Use sales and orders from matching scope and filters. |
-| Profit Margin | Profit divided by sales | Use a ratio of totals rather than a simple mean of row percentages. |
+```dax
+Total Net Sales = CALCULATE(SUM(order_items[net_sales]), orders[order_status] = "Completed")
+Total Profit = CALCULATE(SUM(order_items[profit]), orders[order_status] = "Completed")
+Total Orders = CALCULATE(DISTINCTCOUNT(order_items[order_id]), orders[order_status] = "Completed")
+Average Order Value = DIVIDE([Total Net Sales], [Total Orders])
+Profit Margin = DIVIDE([Total Profit], [Total Net Sales])
+```
 
 ## Validation scope
 
-Repository preparation checked the PBIX ZIP structure and parsed its report/page/visual JSON. The report was not opened or recalculated in Power BI Desktop during this preparation. CSV checks are reproducible with `scripts/profile_data.py`; they do not establish the saved DAX measure results or relationship-filter behavior.
+The measure results were recalculated in Python from the tables stored in the PBIX. Source CSV checks are reproducible with `scripts/profile_data.py`.

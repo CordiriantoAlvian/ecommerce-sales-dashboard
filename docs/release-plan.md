@@ -2,7 +2,7 @@
 
 | File | Size (bytes) |
 | --- | ---: |
-| [`dashboard/E-Commerce-Sales-Dashboard.pbix`](../dashboard/E-Commerce-Sales-Dashboard.pbix) | 34,570,655 |
+| [`dashboard/E-Commerce-Sales-Dashboard.pbix`](../dashboard/E-Commerce-Sales-Dashboard.pbix) | 35,177,380 |
 | [`data/customer_master.csv`](../data/customer_master.csv) | 2,228,573 |
 | [`data/dataset_statistics.csv`](../data/dataset_statistics.csv) | 284 |
 | [`data/ecommerce_sales_customer_analytics_150k.csv`](../data/ecommerce_sales_customer_analytics_150k.csv) | 48,714,342 |

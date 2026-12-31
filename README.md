@@ -20,6 +20,14 @@ The supplied report contains a single **1920 × 1080** page with a consistent sa
 - Which categories combine higher sales with stronger margins?
 - How does the picture change when a product category or date range is selected?
 
+## Headline results
+
+Completed orders, 2021–2025, with no filters applied (calculated from the source data):
+
+| Net sales | Profit | Orders | Average order value | Profit margin |
+| ---: | ---: | ---: | ---: | ---: |
+| $156.8M | $65.2M | 113,559 | $1,381 | 41.6% |
+
 ## Dashboard features
 
 | Component | What it shows |
@@ -31,7 +39,7 @@ The supplied report contains a single **1920 × 1080** page with a consistent sa
 | Product Category filter | Dropdown slicer for category selection |
 | Date Range filter | Between-date slicer using order date |
 
-The scatter plot includes an **Overall Margin** reference line configured at **42.98%** in the uploaded report. This is a fixed value; see the interpretation notes below.
+The scatter plot includes an **Overall Margin** reference line set at **41.56%**, the margin across all completed orders. This is a fixed value; see the interpretation notes below.
 
 ## Dataset
 
@@ -67,7 +75,7 @@ The order file contains **138,116 unique orders** and **24,911 customers with or
 4. To refresh the data, download the CSVs in [`data/`](data/), then use **Transform data → Data source settings** or the query Source steps to point the queries to your local CSV files.
 5. Keep the model table names `orders`, `order_items`, `customer_master`, and `product_catalog` when changing source paths, and check that the relationships still filter the charts as intended.
 
-The PBIX is the original report, unmodified. The `data/` folder holds the five source CSVs under their original dataset filenames.
+The `data/` folder holds the five source CSVs under their original dataset filenames.
 
 This repository does not yet include a published Power BI Service report link.
 
@@ -79,12 +87,12 @@ This repository does not yet include a published Power BI Service report link.
 
 ### Interpretation notes
 
-- **Currency:** the order data contains seven currencies. A dollar format alone does not convert them. Cross-currency totals require a documented exchange-rate method before being interpreted as consolidated USD revenue.
+- **Currency:** the order data labels seven currencies, but each product has the same unit price under every currency label and matches the product catalog. Amounts are therefore treated as one common price scale and are not converted.
 - **Different source totals:** order-level and order-item sales/profit totals differ. The report visuals reference measures on `order_items`; the supplied statistics file aligns with the order-level source. Compare totals at the same grain.
-- **Order status:** the source contains completed, pending, cancelled, and returned orders. Confirm the measure's status policy before treating a total as realized revenue.
-- **Reference line:** the fixed 42.98% scatter benchmark does not recalculate as an overall-margin measure when slicers change.
+- **Order status:** sales, profit, and order measures count **completed orders only**. Pending, cancelled, and returned orders are excluded; together they are 18.5% of raw line-level net sales.
+- **Reference line:** the fixed 41.56% scatter benchmark does not recalculate as an overall-margin measure when slicers change.
 
-These notes document the supplied report and data; this repository does not silently change the PBIX's calculations or report design.
+See [Data model and measures](docs/data-model.md) for the DAX formulas.
 
 ## Reproduce the data checks
 
